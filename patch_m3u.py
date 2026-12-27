@@ -31,10 +31,14 @@ DEFAULT_CATCHUP_MODE = "append"
 
 # LiteTV 支持的占位符：本地时间 yyyyMMddHHmmss
 # 不使用 |UTC 修饰符，LiteTV 不解析它，会导致卡顿/回看失败
-DEFAULT_CATCHUP_SOURCE = (
-    "?starttime=${(b)yyyyMMddHHmmss}"
-    "&endtime=${(e)yyyyMMddHHmmss}"
-)
+# 本地
+# DEFAULT_CATCHUP_SOURCE = (
+#     "?starttime=${(b)yyyyMMddHHmmss}"
+#     "&endtime=${(e)yyyyMMddHHmmss}"
+# )
+
+# UTC
+DEFAULT_CATCHUP_SOURCE = "?starttime=${utc}&endtime=${utcend}"
 
 DEFAULT_SPECIAL: Dict[str, Dict[str, str]] = {}
 
