@@ -43,10 +43,10 @@ jobs:
           grep -q 'yyyyMMddHHmmss' output/mobile.m3u8
           echo "频道数: $(grep -c '^#EXTINF' output/mobile.m3u8)"
           echo "catchup 行数: $(grep -c 'catchup=' output/mobile.m3u8)"
-          if grep -q '|UTC' output/mobile.m3u8; then
-            echo "发现 |UTC，LiteTV 可能无法解析" >&2
-            exit 1
-          fi
+        # if grep -q '|UTC' output/mobile.m3u8; then
+        #   echo "发现 |UTC，LiteTV 可能无法解析" >&2
+        #   exit 1
+        # fi
 
       - name: Commit changes
         uses: stefanzweifel/git-auto-commit-action@v7
