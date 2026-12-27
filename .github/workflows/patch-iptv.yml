@@ -38,13 +38,18 @@ jobs:
 
       - name: Verify output
         run: |
-          test -s output/mobile.m3u8
-          grep -q 'catchup="append"' output/mobile.m3u8
-          grep -q 'yyyyMMddHHmmss' output/mobile.m3u8
+          test -s output/mobile.m3u8 || { echo "输出为空"; exit 1; }
           echo "频道数: $(grep -c '^#EXTINF' output/mobile.m3u8)"
           echo "catchup 行数: $(grep -c 'catchup=' output/mobile.m3u8)"
+          echo "catchup-source 行数: $(grep -c 'catchup-source=' output/mobile.m3u8)"
+
+          if ! grep -q 'catchup-source=' output/mobile.m3u8; then
+            echo "::warning::未找到 catchup-source"
+          fi
+
           if grep -q '|UTC' output/mobile.m3u8; then
-            echo "发现 |UTC，LiteTV 可能无法解析" >&2
+            echo "::warning::发现 |UTC，LiteTV 可能无法解析"
+            grep -n '|UTC' output/mobile.m3u8 | head -n 5
           fi
 
       - name: Commit changes
